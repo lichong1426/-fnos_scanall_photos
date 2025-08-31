@@ -24,7 +24,7 @@ config = json.loads(open(os.path.join(dir, 'config.json')).read()) # 运行时�
 
 
 def do_scan():
-    print(f"定时任务在 {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} 执行了！")
+    print(f"== 定时任务在 {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} 执行了！ ==")
 
     # 遍历用户
     for user in config['users']:
@@ -82,8 +82,9 @@ def do_scan():
             print("进入相册，寻找设置按钮")
             driver.find_element(By.XPATH, "//*[@id='root']/main/div/div/div[2]/div[2]/div[2]").click()
             print("已点击设置按钮")
+            time.sleep(3)
             print("寻找扫描全部按钮")
-            driver.find_element(By.XPATH, "//span[text()='扫描全部' and contains(@class, 'semi-button-content-right')]").click()
+            driver.find_element(By.XPATH, "//button[@aria-disabled='false' and .//span[text()='扫描全部']]").click()
             print("点击扫描全部按钮完成")
             
         except Exception as e:
@@ -95,6 +96,7 @@ def do_scan():
                 driver.quit()  # 关闭所有窗口并释放资源
                 print("浏览器已关闭，资源已释放\n\n")
                 time.sleep(30)
+    print(f"== 定时任务在 {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')} 执行完成 ==！")
 
 def main():
     timers = config.get("timer", [])
