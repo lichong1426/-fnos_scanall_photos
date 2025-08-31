@@ -93,6 +93,7 @@ def do_scan():
         finally:
             # 释放所有资源
             if driver is not None:
+                driver.delete_all_cookies()
                 driver.quit()  # 关闭所有窗口并释放资源
                 print("浏览器已关闭，资源已释放\n\n")
                 time.sleep(30)
