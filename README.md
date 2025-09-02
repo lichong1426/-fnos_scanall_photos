@@ -47,8 +47,8 @@ config.json
 ```
 su root
 cd /usr/local/src
-mkdir fnos_scanall_photos
-cd fnos_scanall_photos
+mkdir fnos_scan_photos
+cd fnos_scan_photos
 ```
 
 将`config.json`和`fnscanpotos.py`放入，并赋予py可执行权限
@@ -125,15 +125,15 @@ sudo chmod +x /usr/local/bin/chromedriver
 
 
 5. 配置systemd启动
-vim /etc/systemd/system/scanallphotos.service
+vim /etc/systemd/system/scanphotos.service
 ```bash
 [Unit]
-Description=scanallphotos service
+Description=scanphotos service
 After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/src/fnos_scanall_photos/fnscanpotos.py
+ExecStart=/usr/local/src/fnos_scan_photos/fnscanpotos.py
 User=root
 StandardOutput=journal
 StandardError=journal
@@ -148,29 +148,29 @@ WantedBy=multi-user.target
 systemctl daemon-reload
 
 开启服务  
-systemctl enable scanallphotos.service
+systemctl enable scanphotos.service
 
 启动服务  
-systemctl start scanallphotos.service
+systemctl start scanphotos.service
 
 查看服务状态  
-systemctl status scanallphotos.service
+systemctl status scanphotos.service
 
 如下则已经启动
 ```
-systemctl status scanallphotos.service
+systemctl status scanphotos.service
 
-● scanallphotos.service - scanallphotos service
-     Loaded: loaded (/etc/systemd/system/scanallphotos.service; enabled; preset: enabled)
+● scanphotos.service - scanphotos service
+     Loaded: loaded (/etc/systemd/system/scanphotos.service; enabled; preset: enabled)
      Active: active (running) since Fri 2025-08-29 09:50:43 CST; 4s ago
    Main PID: 54914 (fnscanpotos.py)
       Tasks: 1 (limit: 4562)
      Memory: 18.8M
         CPU: 628ms
-     CGroup: /system.slice/scanallphotos.service
-             └─54914 /usr/local/src/fnos_scanall_photos/myenv/bin/python /usr/local/src/fnos_scanall_photos/fnscanpotos.py
+     CGroup: /system.slice/scanphotos.service
+             └─54914 /usr/local/src/fnos_scan_photos/myenv/bin/python /usr/local/src/fnos_scan_photos/fnscanpotos.py
 
-Aug 29 09:50:43 FnOS systemd[1]: Started scanallphotos.service - scanallphotos service.
+Aug 29 09:50:43 FnOS systemd[1]: Started scanphotos.service - scanphotos service.
 Aug 29 09:50:44 FnOS fnscanpotos.py[54914]: 注册定时任务: ['02:00', '13:00', '19:00']
 Aug 29 09:50:44 FnOS fnscanpotos.py[54914]: 已添加: 每天 02:00 执行扫描
 Aug 29 09:50:44 FnOS fnscanpotos.py[54914]: 已添加: 每天 13:00 执行扫描
@@ -181,7 +181,7 @@ Aug 29 09:50:44 FnOS fnscanpotos.py[54914]: 等待执行定时任务
 
 
 如果修改了配置文件，则需要重启服务
-systemctl restart scanallphotos.service
+systemctl restart scanphotos.service
 
 ## 已知问题：
 1. 某些机器环境上概率发生寻找扫描全部按钮失败，因为一天设置了多个定时任务，概率失败影响不大，故不再排查，凑合用。
